@@ -1,26 +1,45 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-paper: #f6f5f1;
+  --color-card: #ffffff;
+  --color-card-2: #f1f0eb;
+  --color-line: #e4e2da;
+  --color-ink: #1d1d1b;
+  --color-muted: #6d6b64;
+  --color-accent: #1f6b4a;
+  --color-accent-soft: #e3efe8;
+  --color-warn: #a4520f;
+  --color-warn-soft: #fbeedd;
+  --color-bad: #b42318;
+  --color-bad-soft: #fde8e6;
+  --color-info: #2c4f9e;
+  --color-info-soft: #e5ebf8;
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Shared form look (v4: classes reused with @apply must be @utility) */
+@utility field {
+  @apply w-full rounded-lg border border-line bg-card px-3 py-2 text-sm outline-none transition placeholder:text-muted/70 focus:border-accent focus:ring-2 focus:ring-accent/15;
+}
+@utility label {
+  @apply mb-1 block text-xs font-medium text-muted;
+}
+@utility btn {
+  @apply inline-flex items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium transition active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50;
+}
+@utility btn-primary {
+  @apply btn bg-accent text-white hover:bg-accent/90;
+}
+@utility btn-ghost {
+  @apply btn border border-line bg-card text-ink hover:bg-card-2;
+}
+@utility card {
+  @apply rounded-xl border border-line bg-card;
 }

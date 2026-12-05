@@ -1,9 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+  // Mail libraries use Node's net/tls streams; load them with Node's require instead of bundling.
+  serverExternalPackages: ["imapflow", "mailparser", "nodemailer"],
   turbopack: {
     rules: {
       "*.css": {

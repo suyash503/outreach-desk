@@ -1,0 +1,18 @@
+[
+  {
+    "id": "my-rag-project",
+    "title": "My RAG project",
+    "line": "A RAG assistant over 2,000 support tickets; hybrid search raised hit-rate from 0.80 to 0.95 on a 30-question test set.",
+    "url": "https://github.com/you/rag-project",
+    "tags": ["ai", "llm", "rag", "retrieval", "python", "eval"],
+    "priority": 5
+  },
+  {
+    "id": "my-fullstack-app",
+    "title": "My full-stack app",
+    "line": "A Next.js + Postgres app with 80 tests that my hostel uses every day.",
+    "url": "https://my-app.vercel.app",
+    "tags": ["fullstack", "react", "nextjs", "typescript", "postgres", "sql", "testing"],
+    "priority": 4
+  }
+]
